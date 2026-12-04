@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All data is accessed ONLY through the MY GYM server (Firebase Admin SDK),
+    // which enforces admin/student roles. Direct browser/app access is blocked,
+    // so password hashes and student records can never be read from the client.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
